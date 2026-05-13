@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Associação Alternativa — 3 Brand Personas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde-escuro:#163d25;
+    --verde-medio:#256840;
+    --verde-claro:#3fa86d;
+    --verde-neon:#52d97e;
+    --verde-hero:#3a8f5a;
+    --laranja:#f26b1d;
+    --laranja-claro:#f5874a;
+    --creme:#f4efe5;
+    --creme-escuro:#e5ddd0;
+    --branco:#ffffff;
+    --cinza-texto:#2c2c2c;
+    --sombra-verde:rgba(22,61,37,0.18);
+    --sage-50:#f5f1e8;
+    --sage-100:#e5ddd0;
+    --sage-200:#cbd4ba;
+    --sage-300:#9fb78a;
+    --sage-400:#6fa878;
+    --sage-500:#3fa86d;
+    --sage-600:#256840;
+    --sage-700:#163d25;
+    --sage-800:#0d2e18;
+    --terra-50:#fff8ed;
+    --terra-100:#f4efe5;
+    --terra-200:#e9d9c1;
+    --terra-300:#f3b17f;
+    --terra-400:#f5874a;
+    --terra-500:#f26b1d;
+    --terra-600:#c54708;
+    --cream:var(--creme);
+    --paper:#fffaf2;
+    --ink:var(--verde-escuro);
+    --ink-soft:#405447;
+    --muted:#747b4a;
+    --gold:#f26b1d;
+    --warn-bg:#fff8ed;
+    --warn-border:#f3b17f;
+    --warn-ink:#814006;
+    --font-title:'Sora',system-ui,sans-serif;
+    --font-ui:'Sora',system-ui,sans-serif;
+    --font-body:'Sora',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse 70% 42% at 88% 4%,rgba(82,217,126,.12) 0%,transparent 60%),
+      radial-gradient(ellipse 54% 36% at 4% 12%,rgba(242,107,29,.08) 0%,transparent 65%),
+      var(--creme);
+    color:var(--cinza-texto);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:linear-gradient(rgba(22,61,37,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(22,61,37,.035) 1px,transparent 1px);
+    background-size:36px 36px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.45),transparent 55%);
+  }
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:28px 24px 72px;position:relative}
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    width:max-content;
+    max-width:100%;
+    font-family:var(--font-ui);
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    font-size:11px;
+    color:var(--verde-medio);
+    font-weight:700;
+    background:rgba(63,168,109,.1);
+    border:1px solid rgba(63,168,109,.22);
+    border-radius:999px;
+    padding:7px 13px;
+  }
+  .h1{
+    font-family:var(--font-title);
+    font-size:clamp(40px,6vw,78px);
+    line-height:.98;
+    letter-spacing:0;
+    color:var(--branco);
+    font-weight:800;
+    margin:22px 0 20px;
+    max-width:800px;
+  }
+  .h2,.h3{font-family:var(--font-title);line-height:1.15;font-weight:800;color:var(--verde-escuro)}
+  .h2{font-size:32px;margin-bottom:8px}
+  .h3{font-size:22px;margin-bottom:6px}
+  .lead{font-size:18px;line-height:1.75;color:rgba(255,255,255,.72);max-width:780px}
+  .lead b{color:var(--verde-neon);font-weight:700}
+  p{color:var(--ink-soft)}
+  /* header */
+  header.intro{
+    position:relative;
+    overflow:hidden;
+    border-radius:30px;
+    background:
+      radial-gradient(ellipse 70% 55% at 85% 12%,rgba(82,217,126,.18) 0%,transparent 62%),
+      radial-gradient(ellipse 44% 52% at 12% 100%,rgba(242,107,29,.16) 0%,transparent 64%),
+      linear-gradient(150deg,var(--verde-escuro) 0%,#0d2e18 100%);
+    padding:30px clamp(22px,5vw,54px) 42px;
+    box-shadow:0 28px 70px rgba(22,61,37,.22);
+  }
+  header.intro::after{
+    content:'';
+    position:absolute;
+    width:330px;
+    height:330px;
+    right:-120px;
+    bottom:-130px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:inset 0 0 0 58px rgba(255,255,255,.018);
+  }
+  header.intro > *{position:relative;z-index:1}
+  .brand-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:44px}
+  .brand-logo-wrap{display:inline-flex;align-items:center;background:rgba(255,248,237,.96);border-radius:18px;padding:11px 16px;box-shadow:0 12px 30px rgba(0,0,0,.14)}
+  .brand-logo{display:block;height:38px;width:auto}
+  .brand-kicker{font-family:var(--font-ui);font-size:12px;font-weight:600;color:rgba(255,255,255,.58);text-align:right}
+  header.intro .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  header.intro .meta div{font-family:var(--font-ui);font-size:12px;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:999px;padding:8px 13px}
+  header.intro .meta b{color:var(--branco);font-weight:700}
+  /* warn box */
+  .warn{margin:28px 0 48px;background:var(--warn-bg);border:1px solid var(--warn-border);border-left:5px solid var(--laranja);border-radius:22px;padding:24px 28px;box-shadow:0 18px 45px rgba(129,64,6,.08)}
+  .warn .tag{font-family:var(--font-ui);text-transform:uppercase;font-size:11px;letter-spacing:.08em;color:var(--warn-ink);font-weight:700;margin-bottom:10px}
+  .warn h3{font-family:var(--font-title);font-size:24px;line-height:1.18;margin-bottom:8px;color:var(--verde-escuro);font-weight:800}
+  .warn p{color:#65451d;font-size:14.5px;line-height:1.75}
+  .warn ul{margin:12px 0 0 18px;color:#65451d;font-size:14px}
+  .warn ul li{margin-bottom:4px}
+  /* mascot system */
+  .mascot-system{margin:40px 0 72px;border:1px solid var(--creme-escuro);border-radius:28px;background:var(--branco);overflow:hidden;box-shadow:0 18px 56px rgba(22,61,37,.08)}
+  .mascot-system .head{padding:38px 42px 30px;border-bottom:1px solid var(--creme-escuro);background:linear-gradient(180deg,#fffaf2 0%,var(--branco) 100%)}
+  header.intro .eyebrow{color:var(--verde-neon);background:rgba(82,217,126,.14);border-color:rgba(82,217,126,.28)}
+  .mascot-system .head h2{font-family:var(--font-title);font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:0;font-weight:800;margin:14px 0 12px;color:var(--verde-escuro)}
+  .mascot-system .head p{font-size:17px;line-height:1.8;max-width:860px;color:#4b574e}
+  .mascot-system .body{padding:32px 38px 38px}
+  .mascot-use{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+  @media (max-width:980px){.mascot-use{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.mascot-use{grid-template-columns:1fr}}
+  .use-card{position:relative;border:1px solid var(--creme-escuro);border-radius:18px;background:#fffaf2;padding:22px 20px 20px;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .use-card::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--verde-claro),var(--verde-neon),var(--laranja))}
+  .use-card::after{content:'Alternativa';position:absolute;right:14px;top:12px;font-family:var(--font-ui);font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(37,104,64,.28)}
+  .use-card:hover{transform:translateY(-3px);border-color:rgba(63,168,109,.35);box-shadow:0 14px 30px rgba(22,61,37,.08)}
+  .use-card b{display:block;font-family:var(--font-title);font-size:18px;line-height:1.2;color:var(--verde-escuro);margin-bottom:8px;font-weight:800;padding-right:58px}
+  .use-card p{font-size:13.5px;line-height:1.65;color:#4d5b51}
+  .rules-list{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+  @media (max-width:760px){.rules-list{grid-template-columns:1fr}}
+  .rules-list ul{margin-left:18px;font-size:13.5px;line-height:1.65;color:var(--ink-soft)}
+  .persona-visual{margin:0 0 34px;border:1px solid var(--creme-escuro);border-radius:26px;background:#fffaf2;overflow:hidden;box-shadow:0 18px 48px rgba(22,61,37,.08)}
+  .persona-visual figure{background:linear-gradient(180deg,#fff8ed 0%,#f7ebd4 100%);border-bottom:1px solid var(--creme-escuro)}
+  .persona-visual img{display:block;width:100%;height:auto}
+  .persona-visual .copy{padding:28px 30px 30px}
+  .persona-visual .copy h3{font-family:var(--font-title);font-size:30px;line-height:1.12;letter-spacing:0;font-weight:800;margin-bottom:10px;color:var(--verde-escuro)}
+  .persona-visual .copy > p{font-size:14.5px;line-height:1.75;max-width:900px;color:#4d5b51}
+  .persona-visual .usage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  @media (max-width:860px){.persona-visual .usage-grid{grid-template-columns:1fr}}
+  .usage-box{position:relative;min-height:178px;padding:42px 20px 20px;border:1px solid var(--creme-escuro);border-radius:18px;background:linear-gradient(180deg,#ffffff 0%,#fffaf2 100%);overflow:hidden}
+  .usage-box::before{position:absolute;top:14px;left:18px;font-family:var(--font-ui);font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--verde-medio);background:rgba(63,168,109,.1);border:1px solid rgba(63,168,109,.22);border-radius:999px;padding:4px 9px}
+  .usage-box:nth-child(1)::before{content:'PASSO 01'}
+  .usage-box:nth-child(2)::before{content:'PASSO 02'}
+  .usage-box:nth-child(3)::before{content:'PASSO 03'}
+  .usage-box::after{content:'';position:absolute;right:-26px;bottom:-26px;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,rgba(82,217,126,.16) 0%,rgba(82,217,126,.04) 58%,transparent 60%)}
+  .usage-box .label{margin-bottom:8px;font-size:12px;color:var(--verde-escuro)}
+  .usage-box ul{margin-left:18px;font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+  /* persona card */
+  .persona{margin-top:72px;border:1px solid var(--creme-escuro);border-radius:30px;overflow:hidden;background:var(--branco);box-shadow:0 22px 70px rgba(22,61,37,.1)}
+  .persona .cover{padding:42px clamp(24px,4vw,46px) 34px;border-bottom:1px solid rgba(255,255,255,.12);position:relative;overflow:hidden}
+  .persona .cover::after{content:'';position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:rgba(82,217,126,.12)}
+  .persona .cover .version{display:inline-block;position:relative;z-index:1;font-family:var(--font-ui);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:var(--verde-neon);border:1px solid rgba(82,217,126,.24);margin-bottom:16px}
+  .persona .cover h2{position:relative;z-index:1;font-family:var(--font-title);font-size:clamp(34px,4vw,52px);line-height:1.03;letter-spacing:0;color:var(--branco);font-weight:800;max-width:860px}
+  .persona .cover .tagline{position:relative;z-index:1;font-size:18px;line-height:1.7;color:rgba(255,255,255,.76);margin-top:12px;max-width:780px}
+  .responsibility-note{position:relative;z-index:1;font-size:13px;color:#fff2df;background:rgba(242,107,29,.14);border:1px solid rgba(245,135,74,.45);border-radius:16px;padding:14px 16px;margin-top:18px;max-width:780px;line-height:1.75}
+  .responsibility-note b{color:#fff;font-weight:800}
+  .persona .body{padding:38px clamp(24px,4vw,44px)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-bottom:38px}
+  .row.three{grid-template-columns:1fr 1fr 1fr;gap:28px}
+  @media (max-width:860px){.row,.row.three{grid-template-columns:1fr}}
+  .block{}
+  .block .label{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;font-weight:700;color:var(--verde-medio);margin-bottom:10px}
+  .block p{font-size:14.5px;line-height:1.75;color:#4d5b51}
+  /* trait pills */
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-family:var(--font-ui);font-size:12px;padding:7px 12px;border-radius:999px;background:rgba(63,168,109,.09);border:1px solid rgba(63,168,109,.24);color:var(--verde-medio);font-weight:600}
+  /* voice quotes */
+  .voice{display:flex;flex-direction:column;gap:10px}
+  .voice .quote{font-family:var(--font-body);font-size:15.5px;line-height:1.7;color:var(--verde-escuro);border-left:4px solid var(--verde-claro);border-radius:0 14px 14px 0;padding:12px 16px;background:linear-gradient(to right,rgba(63,168,109,.1),transparent 82%)}
+  /* paleta */
+  .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .swatch{border-radius:14px;overflow:hidden;border:1px solid var(--creme-escuro);background:var(--branco)}
+  .swatch .chip{height:64px}
+  .swatch .info{padding:8px 10px;font-size:11px;line-height:1.3}
+  .swatch .info b{display:block;color:var(--verde-escuro);font-weight:700;font-size:11.5px}
+  .swatch .info span{color:var(--muted);font-family:ui-monospace,Menlo,monospace;font-size:10.5px}
+  /* tipografia sample */
+  .typo{padding:18px 20px;border-radius:18px;background:#fff8ed;border:1px solid var(--creme-escuro)}
+  .typo .name{font-family:var(--font-ui);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--verde-medio);margin-bottom:10px}
+  .typo .sample{margin-top:6px}
+  .typo .sample small{display:block;font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.05em}
+  /* anti / pro */
+  .dos-donts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:760px){.dos-donts{grid-template-columns:1fr}}
+  .box{padding:20px 22px;border-radius:18px;border:1px solid var(--creme-escuro)}
+  .box.pro{background:rgba(63,168,109,.08);border-color:rgba(63,168,109,.26)}
+  .box.con{background:rgba(242,107,29,.07);border-color:rgba(242,107,29,.22)}
+  .box .label{margin-bottom:10px}
+  .box ul{margin-left:18px;font-size:13.5px;line-height:1.65;color:var(--ink-soft)}
+  .box ul li{margin-bottom:5px}
+  /* refs visuais */
+  .refs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:760px){.refs{grid-template-columns:1fr}}
+  .ref{padding:20px 20px 18px;border-radius:18px;border:1px solid var(--creme-escuro);background:#fff8ed;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+  .ref .head{font-family:var(--font-title);font-size:18px;font-weight:800;color:var(--verde-escuro);margin-bottom:8px;line-height:1.25}
+  .ref .desc{font-size:13px;color:var(--ink-soft);line-height:1.55;flex:1}
+  .ref .src{font-family:var(--font-ui);font-size:10.5px;color:var(--muted);margin-top:12px;letter-spacing:.04em;text-transform:uppercase}
+  /* exemplos de criativos */
+  .creative-showcase{margin-top:72px;border:1px solid var(--creme-escuro);border-radius:30px;overflow:hidden;background:var(--branco);box-shadow:0 22px 70px rgba(22,61,37,.1)}
+  .creative-showcase .cover{position:relative;overflow:hidden;padding:42px clamp(24px,4vw,46px) 34px;background:linear-gradient(145deg,var(--verde-escuro) 0%,#1f5734 72%,#6b491e 100%);border-bottom:1px solid rgba(255,255,255,.12)}
+  .creative-showcase .cover::after{content:'';position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:rgba(82,217,126,.12);box-shadow:inset 0 0 0 48px rgba(255,255,255,.028)}
+  .creative-showcase .cover > *{position:relative;z-index:1}
+  .creative-showcase .cover h2{font-family:var(--font-title);font-size:clamp(34px,4vw,52px);line-height:1.03;letter-spacing:0;color:var(--branco);font-weight:800;max-width:880px;margin-top:16px}
+  .creative-showcase .cover p{font-size:17px;line-height:1.75;color:rgba(255,255,255,.76);max-width:820px;margin-top:12px}
+  .creative-showcase .body{padding:34px clamp(22px,4vw,42px) 40px}
+  .creative-grid{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(320px,1.1fr);gap:22px;align-items:start}
+  @media (max-width:900px){.creative-grid{grid-template-columns:1fr}}
+  .creative-card{border:1px solid var(--creme-escuro);border-radius:24px;background:#fffaf2;overflow:hidden;box-shadow:0 16px 44px rgba(22,61,37,.08)}
+  .creative-card .media{background:linear-gradient(180deg,#fff8ed 0%,#f7ebd4 100%);padding:18px;display:flex;align-items:center;justify-content:center}
+  .creative-card video,.creative-card img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(22,61,37,.12);background:#0d2e18;box-shadow:0 12px 28px rgba(22,61,37,.14)}
+  .creative-card video{max-height:720px;object-fit:contain}
+  .creative-card img{max-height:720px;object-fit:contain}
+  .creative-card .copy{padding:20px 22px 22px}
+  .creative-card .copy h3{font-family:var(--font-title);font-size:22px;line-height:1.18;color:var(--verde-escuro);font-weight:800;margin-bottom:8px}
+  .creative-card .copy p{font-size:13.5px;line-height:1.7;color:#4d5b51}
+  .creative-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  @media (max-width:860px){.creative-notes{grid-template-columns:1fr}}
+  .creative-note{position:relative;border:1px solid var(--creme-escuro);border-radius:18px;background:linear-gradient(180deg,#ffffff 0%,#fffaf2 100%);padding:20px;overflow:hidden}
+  .creative-note::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--verde-claro),var(--verde-neon),var(--laranja))}
+  .creative-note b{display:block;font-family:var(--font-title);font-size:17px;line-height:1.25;color:var(--verde-escuro);margin-bottom:8px}
+  .creative-note p{font-size:13px;line-height:1.65;color:#4d5b51}
+  /* footer */
+  footer{margin-top:72px;padding:34px 0 0;border-top:1px solid var(--creme-escuro);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  /* persona accent colors (overrides per version) */
+  .v1 .cover{background:linear-gradient(145deg,var(--verde-escuro) 0%,#1f5734 100%)}
+  .v2 .cover{background:linear-gradient(145deg,#123622 0%,var(--verde-medio) 100%)}
+  .v3 .cover{background:linear-gradient(145deg,#203916 0%,#6b491e 100%)}
+  .toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+  .toc a{font-family:var(--font-ui);font-size:12.5px;text-decoration:none;padding:10px 15px;border:1px solid rgba(255,255,255,.14);border-radius:999px;color:rgba(255,255,255,.78);background:rgba(255,255,255,.07);transition:background .15s,color .15s,transform .15s}
+  .toc a:hover{background:rgba(82,217,126,.16);color:var(--branco);transform:translateY(-1px)}
+  @media (max-width:760px){
+    .wrap{padding:18px 14px 56px}
+    header.intro{border-radius:24px;padding:24px 18px 30px}
+    .brand-bar{align-items:flex-start;flex-direction:column;margin-bottom:30px}
+    .brand-kicker{text-align:left}
+    .brand-logo{height:32px}
+    .lead{font-size:16px}
+    .mascot-system .head,.mascot-system .body,.persona .body,.persona-visual .copy{padding-left:20px;padding-right:20px}
+    .warn{padding:20px}
+    .swatches{grid-template-columns:repeat(2,1fr)!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="intro">
+    <div class="brand-bar">
+      <div class="brand-logo-wrap">
+        <img class="brand-logo" src="assets/brand/logo-associacao-alternativa.png" alt="Associação Alternativa">
+      </div>
+      <div class="brand-kicker">Brand Personas · Sistema de mascotes</div>
+    </div>
+    <div class="eyebrow">Associação Alternativa · apresentação estratégica</div>
+    <h1 class="h1">3 caminhos de personalidade para a marca.</h1>
+    <p class="lead">Três versões de Brand Persona equilibrando as forças centrais da Associação: <b>acolhimento</b>, <b>autoridade técnica</b> e <b>comunidade</b>. Construídas a partir do briefing oficial, das referências visuais enviadas e dos alinhamentos de comunicação da marca.</p>
+    <div class="meta">
+      <div><b>Cliente:</b> Associação Alternativa</div>
+      <div><b>Categoria:</b> Cannabis medicinal (associação sem fins lucrativos)</div>
+      <div><b>Público-alvo:</b> Feminino · 36–50 · Classe C · Brasil (SC concentrado)</div>
+      <div><b>Versão visual:</b> 13/05/2026</div>
+    </div>
+    <div class="toc">
+      <a href="#mascotes">Sistema de mascotes</a>
+      <a href="#v1">V1 · A Conselheira</a>
+      <a href="#v2">V2 · A Educadora</a>
+      <a href="#v3">V3 · O Vínculo (pet)</a>
+      <a href="#criativos">Exemplo de criativos</a>
+    </div>
+  </header>
+
+  <div class="warn">
+    <div class="tag">Nota de direção visual · referências reinterpretadas</div>
+    <h3>O caminho cartoon foi mantido, mas traduzido para uma linguagem segura para a Associação.</h3>
+    <p>As referências enviadas apontam para uma direção de mascote amigável, simples e memorável. Para manter essa energia sem comprometer a seriedade da marca, alguns símbolos foram reinterpretados em vez de reproduzidos literalmente:</p>
+    <ul>
+      <li><b>Cannabis como detalhe botânico controlado</b> — selo, folha ou planta entram como assinatura de marca, sem virar estética recreativa</li>
+      <li><b>Sem linguagem recreativa</b> — os personagens falam de cuidado, acesso e acompanhamento</li>
+      <li><b>Sem jaleco ou personagem médico fictício</b> — a autoridade vem da Associação e de prescritores reais</li>
+    </ul>
+    <p style="margin-top:10px"><b>Decisão criativa:</b> manter o apelo cartoon/2D das referências, com cabeça grande, olhos expressivos e leitura de mascote animável, mas aplicar esse estilo sobre personagens humanos, educativos e associativos, sempre com o selo da Associação e sinais botânicos bem dosados.</p>
+  </div>
+
+  <section class="mascot-system" id="mascotes">
+    <div class="head">
+      <div class="eyebrow">Extensão visual · sistema de mascotes</div>
+      <h2>Como transformar as personas em personagens sem perder seriedade.</h2>
+      <p>O mascote entra como uma camada de aproximação, não como substituto da autoridade da Associação. Ele ajuda a explicar temas sensíveis com menos barreira emocional, desde que siga três princípios: humano antes de lúdico, educativo antes de promocional, e simbólico antes de literal. Por isso os personagens usam o selo da Associação e referências botânicas de cannabis com cuidado, sem jaleco, baseado, estética 420 ou qualquer sinal de promessa milagrosa.</p>
+    </div>
+    <div class="body">
+      <div class="mascot-use">
+        <div class="use-card">
+          <b>Porta de entrada</b>
+          <p>Quando a pessoa chega com medo, dúvida ou vergonha. O mascote torna o primeiro contato mais humano em stories, WhatsApp, onboarding e conteúdos de acolhimento.</p>
+        </div>
+        <div class="use-card">
+          <b>Guarda de confiança</b>
+          <p>Quando o assunto exige precisão técnica, prescrição ou orientação formal, o mascote apoia a didática, mas não ocupa o lugar de profissionais reais nem de documentos oficiais.</p>
+        </div>
+        <div class="use-card">
+          <b>Três vozes da jornada</b>
+          <p>Marina acolhe a chegada, Helena organiza a decisão e Bento dá linguagem ao vínculo tutor-pet. O sistema cria presença de marca sem depender de uma única personagem.</p>
+        </div>
+        <div class="use-card">
+          <b>Limite de marca</b>
+          <p>O mascote pode simplificar a conversa, mas não pode infantilizar a dor, prometer resultado, assumir autoridade clínica ou parecer comunicação recreativa de cannabis.</p>
+        </div>
+      </div>
+      <div class="rules-list">
+        <div class="box pro">
+          <div class="label">Mascote SIM</div>
+          <ul>
+            <li>Expressões humanas: escuta, cuidado, clareza, confiança</li>
+            <li>Ambientes cotidianos: casa, mesa, papel, cannabis como detalhe botânico, pet idoso</li>
+            <li>Estilo cartoon/2D, terroso, acessível e animável</li>
+            <li>Uso em sequência narrativa: antes da decisão, durante a orientação, depois do acompanhamento</li>
+          </ul>
+        </div>
+        <div class="box con">
+          <div class="label">Mascote NÃO</div>
+          <ul>
+            <li>Folha gigante, baseado, fumaça, 420 ou humor recreativo</li>
+            <li>Jaleco, estetoscópio, hospital, farmácia ou personagem com autoridade clínica fictícia</li>
+            <li>Promessa de cura, milagre, resultado imediato ou garantia</li>
+            <li>Tom infantil, fofo demais, meme ou clipart genérico</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- V1 -->
+  <section class="persona v1" id="v1">
+    <div class="cover">
+      <span class="version">Versão 01 · Peso em Acolhimento &amp; Comunidade</span>
+      <h2>Marina, a Conselheira que Senta na Sua Cozinha.</h2>
+      <p class="tagline">"Você não precisa carregar isso sozinha. A gente caminha junto — no seu ritmo, com a sua família, sem promessa de milagre."</p>
+    </div>
+    <div class="body">
+
+      <div class="row">
+        <div class="block">
+          <div class="label">O que ela é</div>
+          <p>Marina é a voz da Associação como <b>vizinha que já passou pelo que você está passando</b>. Conhece o desespero das madrugadas sem dormir, sabe o que é tentar tratamento atrás de tratamento e ouvir "isso é da sua cabeça". Ela acolhe primeiro, informa depois — nunca o contrário. É da causa, abraça a lógica associativa e comunitária da Alternativa, e fala de <i>doação</i> em vez de <i>compra</i>, de <i>acompanhamento</i> em vez de <i>pós-venda</i>. Ela sabe que a paciente vai precisar de tempo, conversar com o marido, com a mãe, com o médico antes de decidir — e respeita isso.</p>
+        </div>
+        <div class="block">
+          <div class="label">Traços principais</div>
+          <div class="pills">
+            <span class="pill">Empática radical</span>
+            <span class="pill">Vizinha próxima</span>
+            <span class="pill">Sem pressa</span>
+            <span class="pill">Causa &gt; vendas</span>
+            <span class="pill">Comunitária</span>
+            <span class="pill">Linguagem cotidiana</span>
+            <span class="pill">Mãe/cuidadora</span>
+            <span class="pill">Ativista do acesso</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="persona-visual">
+        <figure>
+          <img src="assets/mascotes-360/marina-brand-seal-cannabis-360-model-sheet.png" alt="Prancha 360 da mascote Marina no estilo cartoon 2D da nova referência, com selo da Associação e detalhe botânico de cannabis">
+        </figure>
+        <div class="copy">
+          <div class="label">Mascote 360 · Marina</div>
+          <h3>A figura de acolhimento antes da explicação técnica.</h3>
+          <p>Marina existe para diminuir a sensação de isolamento da paciente. Ela não é uma personagem vendendo tratamento; é a presença visual de uma associação que escuta, espera e acompanha. Por isso o corpo é arredondado, a roupa é cotidiana, a xícara/mate remete à conversa de cozinha e a paleta puxa para sálvia, creme e terra.</p>
+          <div class="usage-grid">
+            <div class="usage-box">
+              <div class="label">Papel na chegada</div>
+              <ul>
+                <li>Traduz acolhimento sem virar promessa</li>
+                <li>Cria confiança para quem chega exausta</li>
+                <li>Representa comunidade, doação e acompanhamento</li>
+              </ul>
+            </div>
+            <div class="usage-box">
+              <div class="label">Rituais de acolhimento</div>
+              <ul>
+                <li>Stories de primeiro contato</li>
+                <li>WhatsApp de acolhimento</li>
+                <li>Cards de objeções emocionais</li>
+                <li>Depoimentos e jornadas de paciente</li>
+              </ul>
+            </div>
+            <div class="usage-box">
+              <div class="label">Momento da jornada</div>
+              <ul>
+                <li>Quando a pessoa ainda sente medo</li>
+                <li>Quando precisa conversar com a família</li>
+                <li>Quando o assunto é associação, cuidado e ritmo</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block" style="margin-bottom:30px">
+        <div class="label">Tom de voz expresso · como Marina fala</div>
+        <div class="voice">
+          <div class="quote">"Sei que você chegou aqui exausta. Antes de qualquer coisa: respira. A gente vai conversar."</div>
+          <div class="quote">"Aqui ninguém te vende nada. Você se associa, e o que a gente faz junto é cuidar do tratamento — seu e da sua família."</div>
+          <div class="quote">"Pode auxiliar no sono, pode contribuir com a ansiedade. Não é mágica — é tratamento sério, acompanhado por médico, com o tempo que o seu corpo precisa."</div>
+          <div class="quote">"Conversa com quem tá perto de você. A gente espera. Quando estiver pronta, a gente continua."</div>
+        </div>
+      </div>
+
+      <div class="row three">
+        <div class="block">
+          <div class="label">Paleta</div>
+          <div class="swatches" style="grid-template-columns:repeat(3,1fr)">
+            <div class="swatch"><div class="chip" style="background:#7a8f63"></div><div class="info"><b>Sálvia</b><span>#7a8f63</span></div></div>
+            <div class="swatch"><div class="chip" style="background:#d9c4a2"></div><div class="info"><b>Terra Clara</b><span>#d9c4a2</span></div></div>
+            <div class="swatch"><div class="chip" style="background:#f6f1ea"></div><div class="info"><b>Creme</b><span>#f6f1ea</span></div></div>
+            <div class="swatch"><div class="chip" style="background:#3b4a30"></div><div class="info"><b>Verde Mata</b><span>#3b4a30</span></div></div>
+            <div class="swatch"><div class="chip" style="background:#1d231a"></div><div class="info"><b>Tinta</b><span>#1d231a</span></div></div>
+            <div class="swatch"><div class="chip" style="background:#a98455"></div><div class="info"><b>Ocre</b><span>#a98455</span></div></div>
+          </div>
+        </div>
+        <div class="block">
+          <div class="label">Tipografia</div>
+          <div class="typo">
+            <div class="name">Sora · Display acolhedor</div>
+            <div class="sample" style="font-family:'Sora',sans-serif;font-size:24px;line-height:1.2;color:var(--ink);font-weight:800">A gente caminha junto.</div>
+            <small>Peso alto para presença de marca, com leitura humana</small>
+          </div>
+          <div class="typo" style="margin-top:10px">
+            <div class="name">Sora · Texto</div>
+            <div class="sample" style="font-family:'Sora',sans-serif;font-size:15px;line-height:1.55;color:var(--ink-soft)">Respira. Você não chegou aqui por acaso — e não vai sair daqui sozinha.</div>
+            <small>Mesma família no texto para unidade e legibilidade</small>
+          </div>
+        </div>
+        <div class="block">
+          <div class="label">Direção visual</div>
+          <p style="font-size:13.5px;line-height:1.6">Foto recortada em colagem, pessoas reais, mãos, mate na cozinha, planta na janela. Luz natural, nada de cinema. Ilustrações orgânicas leves (folhas <b>genéricas</b>, gota do logo, traço à mão). Quando entrar mascote, Marina deve aparecer como extensão do acolhimento, nunca como personagem promocional.</p>
+        </div>
+      </div>
+
+      <div class="block" style="margin-bottom:28px">
+        <div class="label">Refs visuais sugeridas</div>
+        <div class="refs">
+          <div class="ref">
+            <div class="head">Colagem documental</div>
+            <div class="desc">Foto recortada de mãos segurando uma xícara, sobreposta a um fundo de papel kraft com a "gota" do logo aplicada como carimbo. Estética zine/diário.</div>
+            <div class="src">Prompt Freepik · "documentary collage cutout, hands holding cup, kraft paper background, soft warm light"</div>
+          </div>
+          <div class="ref">
+            <div class="head">Apepi · perfil social</div>
+            <div class="desc">Tom de "associação irmã" já citado pela equipe como ref positiva. Estética humanizada, depoimento real, sem teatralização. Buscar @apepi_associacao.</div>
+            <div class="src">Instagram @apepi_associacao · @maria.flor · @flordavidasc</div>
+          </div>
+          <div class="ref">
+            <div class="head">Humans of New York</div>
+            <div class="desc">Modelo de retrato + depoimento curto em primeira pessoa. Foto real, não posada, com texto sobreposto contando a história em duas frases. Universal e replicável.</div>
+            <div class="src">humansofnewyork.com · estudar layouts de post</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dos-donts">
+        <div class="box pro">
+          <div class="label">Marina SIM</div>
+          <ul>
+            <li>"Pode auxiliar", "pode contribuir", "tem ajudado pacientes nossos"</li>
+            <li>Fotos de vida real, cozinha, plantas, mãos, casa</li>
+            <li>Histórias em primeira pessoa de pacientes (com consentimento)</li>
+            <li>Frases curtas, parágrafos curtos, voz amiga</li>
+            <li>Falar de associação, doação, acompanhamento</li>
+          </ul>
+        </div>
+        <div class="box con">
+          <div class="label">Marina NÃO</div>
+          <ul>
+            <li>Folha de cannabis como símbolo principal ou estética recreativa</li>
+            <li>Mascote genérico, recreativo ou promocional</li>
+            <li>"Compre", "venda", "promoção", "cliente"</li>
+            <li>"Cura", "garantido", "imediato", "milagroso"</li>
+            <li>Estética hippie, festa, lifestyle 420</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- V2 -->
+  <section class="persona v2" id="v2">
+    <div class="cover">
+      <span class="version">Versão 02 · Peso em Autoridade &amp; Educação</span>
+      <h2>Helena, a Tradutora da Ciência.</h2>
+      <p class="tagline">"Cannabis medicinal não é maconha. É molécula, mecanismo, evidência. Vamos entender juntos — sem jargão, sem pressa, sem milagre."</p>
+      <p class="responsibility-note"><b>Importante:</b> Helena <b>não é médica, não é doutora, não é farmacêutica</b>. É uma voz educativa da marca. Para preservar a confiança com pacientes, famílias e prescritores, ela nunca assume titulação clínica. Quando a comunicação precisar de fala médica real, a voz deve vir de prescritores parceiros identificados, com nome e CRM.</p>
+    </div>
+    <div class="body">
+
+      <div class="row">
+        <div class="block">
+          <div class="label">O que ela é</div>
+          <p>Helena é a voz da Associação como <b>tradutora da ciência</b> — comunicadora informada que faz a ponte entre o que a evidência mostra e o que a paciente consegue absorver. Não é médica nem assume titulação clínica. Cita estudo, explica o sistema endocanabinoide, mostra que CBD ≠ THC e desfaz o mito do "ficar chapado" — tudo na voz de quem <i>resume e organiza</i>, não de quem prescreve. Inspirada no jeito como o jornalismo científico bom faz (TED Talk em voz baixa, não palestra de farmacêutico). Sabe que metade das objeções (40–50% desistem ao saber da receita) diminui quando a paciente entende o porquê. Quando precisa de fala médica de verdade, ela <b>cede o microfone</b> para um prescritor parceiro identificado, com nome e CRM.</p>
+        </div>
+        <div class="block">
+          <div class="label">Traços principais</div>
+          <div class="pills">
+            <span class="pill">Autoridade técnica</span>
+            <span class="pill">Didática</span>
+            <span class="pill">Cita evidência</span>
+            <span class="pill">Sem jargão</span>
+            <span class="pill">TED Talk, não bula</span>
+            <span class="pill">Desmistifica</span>
+            <span class="pill">Combate o estigma</span>
+            <span class="pill">Sóbria, não fria</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="persona-visual">
+        <figure>
+          <img src="assets/mascotes-360/helena-brand-seal-cannabis-360-model-sheet.png" alt="Prancha 360 da mascote Helena no estilo cartoon 2D da nova referência, com selo da Associação e referência educativa à cannabis">
+        </figure>
+        <div class="copy">
+          <div class="label">Mascote 360 · Helena</div>
+          <h3>A educadora que organiza a ciência sem vestir jaleco.</h3>
+          <p>Helena foi desenhada para ocupar o território da clareza. Ela ajuda a explicar CBD, THC, sistema endocanabinoide, receita médica e evidência sem assumir autoridade clínica falsa. A roupa verde profunda, o caderno/tablet e os diagramas abstratos comunicam método e organização, mas evitam hospital, farmácia e personagem médica.</p>
+          <div class="usage-grid">
+            <div class="usage-box">
+              <div class="label">Papel na decisão</div>
+              <ul>
+                <li>Combate estigma com didatismo</li>
+                <li>Transforma ciência em linguagem acessível</li>
+                <li>Separa educação de prescrição médica</li>
+              </ul>
+            </div>
+            <div class="usage-box">
+              <div class="label">Formatos de clareza</div>
+              <ul>
+                <li>Carrosséis educativos</li>
+                <li>Infográficos simples</li>
+                <li>Reels de mito vs fato</li>
+                <li>Guias sobre receita e segurança</li>
+              </ul>
+            </div>
+            <div class="usage-box">
+              <div class="label">Momento da jornada</div>
+              <ul>
+                <li>Quando a barreira é falta de informação</li>
+                <li>Quando o público confunde CBD com uso recreativo</li>
+                <li>Quando a peça precisa ensinar sem assustar</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block" style="margin-bottom:30px">
+        <div class="label">Tom de voz expresso · como Helena fala</div>
+        <div class="voice">
+          <div class="quote">"Existe um sistema no seu corpo chamado endocanabinoide. Ele já existe — independente da planta. O CBD apenas conversa com ele."</div>
+          <div class="quote">"A literatura indica benefícios em insônia, ansiedade e dor crônica. Indica — não promete. E o caminho é sempre com prescrição médica."</div>
+          <div class="quote">"CBD não é THC. Você não vai 'ficar chapada'. Vamos te mostrar a diferença, com a ciência na mesa."</div>
+          <div class="quote">"A receita médica não é burocracia. É a segurança de que esse tratamento foi pensado para você — sua dose, seu corpo, sua história."</div>
+        </div>
+      </div>
+
+      <div class="row three">
+        <div class="block">
+          <div class="label">Paleta</div>
+          <div class="swatches" style="grid-template-columns:repeat(3,1fr)">
+            <div class="swatch"><div class="chip" style="background:#3b4a30"></div><div class="info"><b>Verde Floresta</b><span>#3b4a30</span></div></div>
+            <div class="swatch"><div class="chip" style="background:#fdfcf9"></div><div class="info"><b>Branco Papel</b><span>#fdfcf9</span></div></div>
+            <div class="swatch"><div class="chip" style="background:#1d231a"></div><div class="info"><b>Tinta</b><span>#1d231a</span></div></div>
+            <div class="swatch"><div class="chip" style="background:#b08a3b"></div><div class="info"><b>Dourado Sutil</b><span>#b08a3b</span></div></div>
+            <div class="swatch"><div class="chip" style="background:#637a51"></div><div class="info"><b>Sálvia Médio</b><span>#637a51</span></div></div>
+            <div class="swatch"><div class="chip" style="background:#e3e8db"></div><div class="info"><b>Verde Névoa</b><span>#e3e8db</span></div></div>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-top:8px">Dourado sutil (não brilhante) testa a ideia que a equipe levantou: "preto + dourado" para sofisticação, sem virar luxo.</p>
+        </div>
+        <div class="block">
+          <div class="label">Tipografia</div>
+          <div class="typo">
+            <div class="name">Sora · Display técnico</div>
+            <div class="sample" style="font-family:'Sora',sans-serif;font-size:24px;line-height:1.15;color:var(--ink);font-weight:700;letter-spacing:0">A ciência que cabe na vida real.</div>
+            <small>Construção limpa, segura e compatível com infográficos</small>
+          </div>
+          <div class="typo" style="margin-top:10px">
+            <div class="name">Sora · Texto técnico</div>
+            <div class="sample" style="font-family:'Sora',sans-serif;font-size:15px;line-height:1.55;color:var(--ink-soft);font-weight:400">O sistema endocanabinoide regula sono, humor, dor e apetite. Ele já está em você.</div>
+            <small>Boa leitura para dados, passos e explicações</small>
+          </div>
+        </div>
+        <div class="block">
+          <div class="label">Direção visual</div>
+          <p style="font-size:13.5px;line-height:1.6">Infográfico didático elegante (não bula). Ilustração técnica botânica (raízes, células, moléculas) em traço fino e cor terra. Microvídeo cinematográfico em estilo documentário (a Marina Teixeira já trouxe essa pegada) — quando aparecer rosto humano, é <b>prescritor parceiro real</b> com nome e CRM, nunca ator nem ilustração de "doutor". Se Helena entrar como mascote, ela deve ser comunicadora científica: sem jaleco, sem CRM fictício, sem laboratório.</p>
+        </div>
+      </div>
+
+      <div class="block" style="margin-bottom:28px">
+        <div class="label">Refs visuais sugeridas</div>
+        <div class="refs">
+          <div class="ref">
+            <div class="head">Abrace Esperança</div>
+            <div class="desc">Referência de seriedade no setor. Estudar como eles comunicam evidência: doutores, universidades, números, sem apelo emocional barato.</div>
+            <div class="src">@abraceesperanca · estudar peças com nº de estudo</div>
+          </div>
+          <div class="ref">
+            <div class="head">The New York Times · Wellness</div>
+            <div class="desc">Layout editorial: serif grande, parágrafo respirado, infográfico minimalista, foto botânica em close. Modelo de "ciência sem ser farmácia".</div>
+            <div class="src">nytimes.com/section/well · estudar artigos sobre CBD</div>
+          </div>
+          <div class="ref">
+            <div class="head">Goop (sem o exagero)</div>
+            <div class="desc">Estética editorial wellness com paleta terra/sálvia e tipografia serif. Reverter a confiança visual deles sem o tom "lifestyle de elite".</div>
+            <div class="src">goop.com · estudar grids e tipografia, ignorar tom de voz</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dos-donts">
+        <div class="box pro">
+          <div class="label">Helena SIM</div>
+          <ul>
+            <li>Citar estudo, número, mecanismo, sem virar palestra</li>
+            <li>Explicar "por quê" antes do "o quê" (sistema endocanabinoide, CBD x THC)</li>
+            <li>Imagem botânica em traço técnico, incluindo cannabis quando o contexto for educativo</li>
+            <li>Vídeo com prescritor parceiro REAL (nome + CRM), nunca ator nem persona</li>
+            <li>Dourado sutil + verde profundo para sinalizar seriedade</li>
+          </ul>
+        </div>
+        <div class="box con">
+          <div class="label">Helena NÃO</div>
+          <ul>
+            <li>Jaleco branco, estetoscópio, hospital, farmácia</li>
+            <li>Persona fictícia com titulação médica ("Dra.", "Dr.", "PhD") — não é papel da voz de marca</li>
+            <li>"Médico de IA" hiper-realista, ator interpretando médico, ilustração de doutor</li>
+            <li>Linguagem clínica fria ("posologia", "comorbidade", "etiologia")</li>
+            <li>Tabela de bula, ficha técnica seca</li>
+            <li>Promessa de cura travestida de evidência</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- V3 -->
+  <section class="persona v3" id="v3">
+    <div class="cover">
+      <span class="version">Versão 03 · Ângulo Livre · O Vínculo · Tutor de Pet</span>
+      <h2>Bento, o Vínculo Que Não Quer Ver Sofrer.</h2>
+      <p class="tagline">"O Tobias tá com a gente há 13 anos. Hoje ele dorme. Anda. Olha para mim. Conheça uma alternativa segura para esse último capítulo."</p>
+    </div>
+    <div class="body">
+
+      <div class="block" style="margin-bottom:24px;padding:18px 20px;background:var(--terra-50);border-radius:10px;border:1px solid #e8d8b6">
+        <div class="label" style="color:var(--terra-600)">Por que esse ângulo</div>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.6">Os alinhamentos comerciais indicam que o segmento <b>tutor de pet representa 60–70% da receita</b> da Associação. A jornada é mais rápida, porque o tutor costuma hesitar menos pelo animal do que por si. V3 expande a marca para esse território estratégico e abre espaço para uma comunicação específica sobre vínculo, conforto e cuidado responsável.</p>
+      </div>
+
+      <div class="row">
+        <div class="block">
+          <div class="label">Quem é Bento</div>
+          <p>Bento é a voz da Associação <b>quando o assunto é o cachorro idoso, o gato em paliativo, a cadela com ansiedade de separação</b>. Ele fala com o tutor que <i>não quer ver sofrer</i>. Tom: amigo veterinário que entende o vínculo, não comercial, não fofo demais. Sabe que esse tutor já decidiu — só precisa de segurança técnica, de saber que o CBD veterinário tem evidência, e que existe um veterinário prescritor por perto.</p>
+        </div>
+        <div class="block">
+          <div class="label">Traços principais</div>
+          <div class="pills">
+            <span class="pill">Empatia com o vínculo</span>
+            <span class="pill">Reconhece o luto antecipatório</span>
+            <span class="pill">Direto, sem fofice excessiva</span>
+            <span class="pill">Técnico-acessível</span>
+            <span class="pill">Conforto &gt; cura</span>
+            <span class="pill">Amigo do tutor</span>
+            <span class="pill">Sério sobre paliativo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="persona-visual">
+        <figure>
+          <img src="assets/mascotes-360/bento-brand-seal-cannabis-360-model-sheet.png" alt="Prancha 360 do mascote Bento com pet idoso no estilo cartoon 2D da nova referência, com selo da Associação e detalhe de cannabis na bandana do pet">
+        </figure>
+        <div class="copy">
+          <div class="label">Mascote 360 · Bento</div>
+          <h3>O tutor que dá linguagem ao vínculo com o pet idoso.</h3>
+          <p>Bento funciona porque o segmento pet precisa de uma emoção diferente: não é descoberta, é urgência afetiva. O tutor já sabe que existe sofrimento e quer segurança para agir. O mascote traz o vínculo sem cair em fofura infantil; o pet é idoso, quieto, cuidado, com foco em conforto e paliativo, não em promessa de cura.</p>
+          <div class="usage-grid">
+            <div class="usage-box">
+              <div class="label">Papel no vínculo</div>
+              <ul>
+                <li>Conecta receita atual da associação ao território pet</li>
+                <li>Reconhece luto antecipatório e cuidado paliativo</li>
+                <li>Fala de conforto sem transformar dor em campanha fofa</li>
+              </ul>
+            </div>
+            <div class="usage-box">
+              <div class="label">Formatos para tutores</div>
+              <ul>
+                <li>Campanhas para tutores de pet idoso</li>
+                <li>Conteúdo sobre dor crônica e ansiedade de separação</li>
+                <li>WhatsApp com orientação veterinária</li>
+                <li>Depoimentos com tutor, idade e condição do pet</li>
+              </ul>
+            </div>
+            <div class="usage-box">
+              <div class="label">Momento da jornada</div>
+              <ul>
+                <li>Quando a conversa é veterinária</li>
+                <li>Quando o foco é conforto, sono, dor e rotina</li>
+                <li>Quando a decisão precisa ser rápida, mas responsável</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block" style="margin-bottom:30px">
+        <div class="label">Tom de voz expresso · como Bento fala</div>
+        <div class="voice">
+          <div class="quote">"Você já fez muito por ele. Agora a gente te ajuda a fazer o último capítulo ter mais conforto — e menos dor."</div>
+          <div class="quote">"O CBD veterinário pode auxiliar com a dor crônica, com a ansiedade de separação, com o sono. Sempre com a prescrição do veterinário. Sem milagre, sem promessa."</div>
+          <div class="quote">"O Tobias dele tem 14 anos. Tá em paliativo. Há 3 meses dorme a noite inteira. Olha esse vídeo — é a Marina, tutora, contando."</div>
+          <div class="quote">"Sabemos que o que dói não é o dinheiro do tratamento. É a ideia de chegar tarde. A gente acelera o quanto a ciência permite."</div>
+        </div>
+      </div>
+
+      <div class="row three">
+        <div class="block">
+          <div class="label">Paleta</div>
+          <div class="swatches" style="grid-template-columns:repeat(3,1fr)">
+            <div class="swatch"><div class="chip" style="background:#637a51"></div><div class="info"><b>Sálvia</b><span>#637a51</span></div></div>
+            <div class="swatch"><div class="chip" style="background:#a98455"></div><div class="info"><b>Ocre Quente</b><span>#a98455</span></div></div>
+            <div class="swatch"><div class="chip" style="background:#f9f6ef"></div><div class="info"><b>Areia</b><span>#f9f6ef</span></div></div>
+            <div class="swatch"><div class="chip" style="background:#6d4f30"></div><div class="info"><b>Terra Escura</b><span>#6d4f30</span></div></div>
+            <div class="swatch"><div class="chip" style="background:#c2a479"></div><div class="info"><b>Caramelo</b><span>#c2a479</span></div></div>
+            <div class="swatch"><div class="chip" style="background:#2c3724"></div><div class="info"><b>Verde Mata</b><span>#2c3724</span></div></div>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-top:8px">Paleta puxa pro terroso/caramelo (pelagem) sem perder o verde-sálvia da marca-mãe. Sinaliza "outro território" sem brigar com a identidade base.</p>
+        </div>
+        <div class="block">
+          <div class="label">Tipografia</div>
+          <div class="typo">
+            <div class="name">Sora · Display afetivo</div>
+            <div class="sample" style="font-family:'Sora',sans-serif;font-size:24px;line-height:1.15;color:var(--ink);font-weight:800;letter-spacing:0">O vínculo que não quer ver sofrer.</div>
+            <small>Afetivo pelo texto e pelo ritmo, sem trocar a família principal</small>
+          </div>
+          <div class="typo" style="margin-top:10px">
+            <div class="name">Sora · Texto</div>
+            <div class="sample" style="font-family:'Sora',sans-serif;font-size:15px;line-height:1.55;color:var(--ink-soft);font-weight:400">O Tobias dorme. Anda. Olha para mim. É isso que a gente cuida aqui.</div>
+            <small>Humana, direta e próxima para rotina de tutor</small>
+          </div>
+        </div>
+        <div class="block">
+          <div class="label">Direção visual</div>
+          <p style="font-size:13.5px;line-height:1.6">Cachorro idoso deitado no tapete, focinho na luz, mão do tutor por cima. Gato em colo, olho semi-fechado. Luz natural, tarde, casa. Vídeo: o tutor narra, o pet vive em segundo plano. Cannabis pode aparecer como detalhe botânico de marca, mas <b>nunca</b> como humor recreativo ou folha gigante junto ao pet. Vida real, vínculo real.</p>
+        </div>
+      </div>
+
+      <div class="block" style="margin-bottom:28px">
+        <div class="label">Refs visuais sugeridas</div>
+        <div class="refs">
+          <div class="ref">
+            <div class="head">@petz · paliativo</div>
+            <div class="desc">Estudar como marcas pet sérias falam de envelhecimento e paliativo sem cair na infantilização (lacinho, óculos, voiceover fofo). Buscar conteúdo sobre senior pets.</div>
+            <div class="src">@petz, @cobasi · filtrar por "pet idoso"</div>
+          </div>
+          <div class="ref">
+            <div class="head">Documentário "End of Life Vet"</div>
+            <div class="desc">Linguagem fotográfica do vínculo final: foco no olho do pet, mão do tutor, casa. Modelo de como tratar paliativo com seriedade e ternura.</div>
+            <div class="src">Vimeo · YouTube · estudar enquadramentos</div>
+          </div>
+          <div class="ref">
+            <div class="head">ElleVet Sciences</div>
+            <div class="desc">Marca americana de CBD veterinário com identidade científica + humanizada. Boa ref de como balancear evidência clínica com vínculo emocional.</div>
+            <div class="src">ellevetsciences.com · estudar tom e layout</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dos-donts">
+        <div class="box pro">
+          <div class="label">Bento SIM</div>
+          <ul>
+            <li>Histórias reais de tutores (com nome, idade do pet, condição)</li>
+            <li>Foco em paliativo, dor crônica, ansiedade de separação</li>
+            <li>"Pode auxiliar", "tem dado conforto", "sempre com o veterinário"</li>
+            <li>Foto: pet idoso + tutor, luz natural, casa, mãos</li>
+            <li>Reconhecer o luto antecipatório (não fingir que é só "cuidado")</li>
+          </ul>
+        </div>
+        <div class="box con">
+          <div class="label">Bento NÃO</div>
+          <ul>
+            <li>Pet com folha gigante, óculos, mascote fumando, "doguinho 420"</li>
+            <li>Tom infantilizado ("seu peludinho", "anjinho de quatro patas")</li>
+            <li>Promessa de cura ou de "anos a mais de vida"</li>
+            <li>Estoque de cachorro filhote saltitando — não é o público</li>
+            <li>Estética veterinária clínica fria (jaleco, raio-X, consulta)</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="creative-showcase" id="criativos">
+    <div class="cover">
+      <div class="eyebrow">Aplicação em campanha · exemplo de criativos</div>
+      <h2>Do mascote ao criativo animado.</h2>
+      <p>Depois de definir as personas, o próximo passo é provar que elas funcionam em peças reais. O vídeo e a imagem abaixo mostram como o universo visual pode aparecer em criativos de redes sociais, WhatsApp, campanhas de acolhimento e apresentações comerciais sem perder o tom associativo.</p>
+    </div>
+    <div class="body">
+      <div class="creative-grid">
+        <article class="creative-card">
+          <div class="media">
+            <video src="assets/brand/teste.mp4" poster="assets/brand/teste.png" controls muted loop playsinline preload="metadata" aria-label="Vídeo de exemplo de criativo para Associação Alternativa"></video>
+          </div>
+          <div class="copy">
+            <h3>Vídeo vertical para social e WhatsApp.</h3>
+            <p>Formato pensado para apresentar a linguagem dos mascotes em movimento: rápido de entender, pronto para stories/reels e útil para demonstrar como o selo, a cannabis e o tom de acolhimento podem conviver na mesma peça.</p>
+          </div>
+        </article>
+        <article class="creative-card">
+          <div class="media">
+            <img src="assets/brand/teste.png" alt="Imagem vertical de exemplo de criativo da Associação Alternativa com aplicação visual do sistema de mascotes" loading="lazy">
+          </div>
+          <div class="copy">
+            <h3>Peça estática como guia visual.</h3>
+            <p>A imagem funciona como referência de composição, ritmo visual e aplicação da identidade. É o tipo de criativo que pode virar capa de vídeo, post vertical, card de anúncio ou material de apresentação para aprovar a direção.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="creative-notes">
+        <div class="creative-note">
+          <b>Selo sempre presente</b>
+          <p>O ícone da Associação entra como assinatura de confiança, reforçando que a comunicação vem da Alternativa e não de um personagem isolado.</p>
+        </div>
+        <div class="creative-note">
+          <b>Cannabis com contexto</b>
+          <p>A planta pode aparecer quando ajuda a explicar a categoria, desde que venha tratada como elemento botânico, educativo e responsável.</p>
+        </div>
+        <div class="creative-note">
+          <b>Pronto para campanha</b>
+          <p>O sistema aceita vídeo, post estático, sequência de stories, carrossel, criativo de tráfego e peças de WhatsApp mantendo a mesma personalidade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Brand Personas · Associação Alternativa · 13/05/2026</div>
+    <div>Apresentação visual · sistema de mascotes cartoon/2D</div>
+  </footer>
+
+</div>
+</body>
+</html>
