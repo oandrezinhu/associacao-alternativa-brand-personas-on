@@ -18,6 +18,9 @@ Esta pasta guarda os assets visuais das personas em estilo mascote.
 - `marina-brand-seal-cannabis-360-model-sheet.png`: versao da Marina com selo da Associacao e detalhe botânico de cannabis na cuia.
 - `helena-brand-seal-cannabis-360-model-sheet.png`: versao da Helena com selo da Associacao e cannabis como elemento educativo no material.
 - `bento-brand-seal-cannabis-360-model-sheet.png`: versao do Bento com selo da Associacao e cannabis na bandana/identidade do pet.
+- `marina-semi3d-brand-seal-cannabis-360-model-sheet.png`: opcao 2 da Marina em linguagem semi-3D, com selo da Associacao e cannabis na cuia/contexto botânico.
+- `helena-semi3d-brand-seal-cannabis-360-model-sheet.png`: opcao 2 da Helena em linguagem semi-3D, com selo da Associacao e cannabis como elemento educativo.
+- `bento-semi3d-brand-seal-cannabis-360-model-sheet.png`: opcao 2 do Bento em linguagem semi-3D, com selo da Associacao e cannabis na bandana/contexto pet.
 
 ## Proxima etapa recomendada
 

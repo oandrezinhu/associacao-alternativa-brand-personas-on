@@ -168,6 +168,13 @@
   .persona-visual{margin:0 0 34px;border:1px solid var(--creme-escuro);border-radius:26px;background:#fffaf2;overflow:hidden;box-shadow:0 18px 48px rgba(22,61,37,.08)}
   .persona-visual figure{background:linear-gradient(180deg,#fff8ed 0%,#f7ebd4 100%);border-bottom:1px solid var(--creme-escuro)}
   .persona-visual img{display:block;width:100%;height:auto}
+  .persona-visual .visual-options{display:grid;grid-template-columns:1fr;gap:22px;padding:22px;background:linear-gradient(180deg,#fff8ed 0%,#f7ebd4 100%);border-bottom:1px solid var(--creme-escuro)}
+  .persona-visual .visual-option{position:relative;border:1px solid rgba(22,61,37,.12);border-radius:22px;padding:18px;background:rgba(255,250,242,.82);box-shadow:0 16px 42px rgba(22,61,37,.1)}
+  .persona-visual .visual-option img{border:1px solid rgba(22,61,37,.12);border-radius:18px;background:#fffaf2;box-shadow:0 14px 34px rgba(22,61,37,.1)}
+  .persona-visual .option-label{display:inline-flex;align-items:center;width:max-content;max-width:100%;font-family:var(--font-ui);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--verde-medio);background:rgba(255,250,242,.92);border:1px solid rgba(63,168,109,.28);border-radius:999px;padding:7px 11px;margin-bottom:12px}
+  .persona-visual .visual-note{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .persona-visual .visual-note span{font-family:var(--font-ui);font-size:11.5px;font-weight:700;color:var(--verde-medio);background:rgba(63,168,109,.09);border:1px solid rgba(63,168,109,.22);border-radius:999px;padding:6px 10px}
+  @media (max-width:900px){.persona-visual .visual-options{gap:16px;padding:14px}.persona-visual .visual-option{padding:12px}.persona-visual .option-label{font-size:10px}}
   .persona-visual .copy{padding:28px 30px 30px}
   .persona-visual .copy h3{font-family:var(--font-title);font-size:30px;line-height:1.12;letter-spacing:0;font-weight:800;margin-bottom:10px;color:var(--verde-escuro)}
   .persona-visual .copy > p{font-size:14.5px;line-height:1.75;max-width:900px;color:#4d5b51}
@@ -395,13 +402,24 @@
       </div>
 
       <div class="persona-visual">
-        <figure>
-          <img src="assets/mascotes-360/marina-brand-seal-cannabis-360-model-sheet.png" alt="Prancha 360 da mascote Marina no estilo cartoon 2D da nova referência, com selo da Associação e detalhe botânico de cannabis">
-        </figure>
+        <div class="visual-options">
+          <figure class="visual-option">
+            <div class="option-label">Opção 1 · Cartoon/2D</div>
+            <img src="assets/mascotes-360/marina-brand-seal-cannabis-360-model-sheet.png" alt="Opção 1 da mascote Marina em cartoon 2D, com selo da Associação e detalhe botânico de cannabis">
+          </figure>
+          <figure class="visual-option">
+            <div class="option-label">Opção 2 · Semi-3D</div>
+            <img src="assets/mascotes-360/marina-semi3d-brand-seal-cannabis-360-model-sheet.png" alt="Opção 2 da persona Marina em prancha semi-3D, com selo da Associação e detalhe de cannabis na cuia">
+          </figure>
+        </div>
         <div class="copy">
-          <div class="label">Mascote 360 · Marina</div>
+          <div class="label">Mascote 360 · Marina · Opção 1 e Opção 2</div>
           <h3>A figura de acolhimento antes da explicação técnica.</h3>
-          <p>Marina existe para diminuir a sensação de isolamento da paciente. Ela não é uma personagem vendendo tratamento; é a presença visual de uma associação que escuta, espera e acompanha. Por isso o corpo é arredondado, a roupa é cotidiana, a xícara/mate remete à conversa de cozinha e a paleta puxa para sálvia, creme e terra.</p>
+          <p>Marina existe para diminuir a sensação de isolamento da paciente. A opção 1 leva essa presença para uma linguagem cartoon/2D mais animável e memorável; a opção 2 mantém uma leitura semi-3D mais editorial e humana. Nas duas, o selo da Associação e o detalhe botânico de cannabis entram como assinatura de contexto, sem transformar a personagem em peça promocional.</p>
+          <div class="visual-note">
+            <span>Opção 1: mais mascote e animação</span>
+            <span>Opção 2: mais humana e editorial</span>
+          </div>
           <div class="usage-grid">
             <div class="usage-box">
               <div class="label">Papel na chegada</div>
@@ -551,13 +569,24 @@
       </div>
 
       <div class="persona-visual">
-        <figure>
-          <img src="assets/mascotes-360/helena-brand-seal-cannabis-360-model-sheet.png" alt="Prancha 360 da mascote Helena no estilo cartoon 2D da nova referência, com selo da Associação e referência educativa à cannabis">
-        </figure>
+        <div class="visual-options">
+          <figure class="visual-option">
+            <div class="option-label">Opção 1 · Cartoon/2D</div>
+            <img src="assets/mascotes-360/helena-brand-seal-cannabis-360-model-sheet.png" alt="Opção 1 da mascote Helena em cartoon 2D, com selo da Associação e referência educativa à cannabis">
+          </figure>
+          <figure class="visual-option">
+            <div class="option-label">Opção 2 · Semi-3D</div>
+            <img src="assets/mascotes-360/helena-semi3d-brand-seal-cannabis-360-model-sheet.png" alt="Opção 2 da persona Helena em prancha semi-3D, com selo da Associação e cannabis como elemento educativo">
+          </figure>
+        </div>
         <div class="copy">
-          <div class="label">Mascote 360 · Helena</div>
+          <div class="label">Mascote 360 · Helena · Opção 1 e Opção 2</div>
           <h3>A educadora que organiza a ciência sem vestir jaleco.</h3>
-          <p>Helena foi desenhada para ocupar o território da clareza. Ela ajuda a explicar CBD, THC, sistema endocanabinoide, receita médica e evidência sem assumir autoridade clínica falsa. A roupa verde profunda, o caderno/tablet e os diagramas abstratos comunicam método e organização, mas evitam hospital, farmácia e personagem médica.</p>
+          <p>Helena foi desenhada para ocupar o território da clareza. A opção 1 traduz a educadora para uma linguagem cartoon/2D mais direta para campanhas e motion; a opção 2 preserva a estética semi-3D de prancha conceitual, com mais sobriedade e presença humana. Nas duas, o selo da Associação e a cannabis aparecem como elemento educativo, ligado ao caderno/tablet e à ciência, não à autoridade clínica falsa.</p>
+          <div class="visual-note">
+            <span>Opção 1: mais didática e animável</span>
+            <span>Opção 2: mais institucional e científica</span>
+          </div>
           <div class="usage-grid">
             <div class="usage-box">
               <div class="label">Papel na decisão</div>
@@ -712,13 +741,24 @@
       </div>
 
       <div class="persona-visual">
-        <figure>
-          <img src="assets/mascotes-360/bento-brand-seal-cannabis-360-model-sheet.png" alt="Prancha 360 do mascote Bento com pet idoso no estilo cartoon 2D da nova referência, com selo da Associação e detalhe de cannabis na bandana do pet">
-        </figure>
+        <div class="visual-options">
+          <figure class="visual-option">
+            <div class="option-label">Opção 1 · Cartoon/2D</div>
+            <img src="assets/mascotes-360/bento-brand-seal-cannabis-360-model-sheet.png" alt="Opção 1 do mascote Bento com pet idoso em cartoon 2D, com selo da Associação e detalhe de cannabis na bandana do pet">
+          </figure>
+          <figure class="visual-option">
+            <div class="option-label">Opção 2 · Semi-3D</div>
+            <img src="assets/mascotes-360/bento-semi3d-brand-seal-cannabis-360-model-sheet.png" alt="Opção 2 da persona Bento com pet idoso em prancha semi-3D, com selo da Associação e detalhe de cannabis na bandana do pet">
+          </figure>
+        </div>
         <div class="copy">
-          <div class="label">Mascote 360 · Bento</div>
+          <div class="label">Mascote 360 · Bento · Opção 1 e Opção 2</div>
           <h3>O tutor que dá linguagem ao vínculo com o pet idoso.</h3>
-          <p>Bento funciona porque o segmento pet precisa de uma emoção diferente: não é descoberta, é urgência afetiva. O tutor já sabe que existe sofrimento e quer segurança para agir. O mascote traz o vínculo sem cair em fofura infantil; o pet é idoso, quieto, cuidado, com foco em conforto e paliativo, não em promessa de cura.</p>
+          <p>Bento funciona porque o segmento pet precisa de uma emoção diferente: não é descoberta, é urgência afetiva. A opção 1 deixa o tutor e o pet mais próximos de uma mascote animável; a opção 2 aproxima a apresentação de uma estética semi-3D, mais séria e documental. Nas duas, o selo da Associação e o detalhe de cannabis ficam ligados ao cuidado e ao vínculo, sem cair em fofura infantil ou humor recreativo.</p>
+          <div class="visual-note">
+            <span>Opção 1: mais afetuosa e animável</span>
+            <span>Opção 2: mais vínculo real e apresentação premium</span>
+          </div>
           <div class="usage-grid">
             <div class="usage-box">
               <div class="label">Papel no vínculo</div>
